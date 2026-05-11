@@ -22,6 +22,9 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html { scroll-behavior: smooth; }
+  html {
+  font-size: 18px;  /* padrão é 16px — aumentar aqui escala TUDO */
+}
 
   body {
     font-family: 'Jost', sans-serif;
@@ -68,20 +71,29 @@
     position: relative;
     height: 100vh;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #F0E8D8 0%, #E8D9C0 100%);
   }
 
   .hero-foto-col img {
-    width: 100%;
-    height: 100%;
+    width: 88%;
+    height: 94%;
     object-fit: cover;
     object-position: top center;
     display: block;
+    border-radius: 40% 40% 50% 50% / 30% 30% 50% 50%;
+    mask-image: radial-gradient(ellipse 90% 95% at 50% 45%, black 60%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 95% at 50% 45%, black 60%, transparent 100%);
+    filter: drop-shadow(0 20px 40px rgba(92,61,30,0.18));
   }
 
   .foto-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to right, transparent 60%, var(--creme) 100%);
+    background: linear-gradient(to right, transparent 70%, var(--creme) 100%);
+    pointer-events: none;
   }
 
   .hero-texto-col {
@@ -337,8 +349,8 @@
   .trajetoria-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
+    gap: 64px;
+    align-items: start;
   }
 
   .trajetoria-texto .secao-titulo {
@@ -353,23 +365,39 @@
     color: var(--laranja-claro);
   }
 
+  .trajetoria-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .traj-foto {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 20px;
+    display: block;
+    border: 2px solid rgba(255,255,255,0.08);
+  }
+
   .stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 16px;
   }
 
   .stat-card {
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 16px;
-    padding: 28px 24px;
+    padding: 22px 18px;
     text-align: center;
   }
 
   .stat-numero {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
+    font-size: 2.4rem;
     font-weight: 400;
     color: var(--laranja-claro);
     line-height: 1;
@@ -377,7 +405,7 @@
   }
 
   .stat-label {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: rgba(250,245,238,0.6);
     font-weight: 300;
     margin-top: 8px;
@@ -726,8 +754,14 @@
     }
 
     .hero-foto-col {
-      height: 55vw;
-      min-height: 260px;
+      height: 85vw;
+      min-height: 280px;
+    }
+
+    .hero-foto-col img {
+      width: 80%;
+      height: 90%;
+      border-radius: 40% 40% 50% 50% / 30% 30% 50% 50%;
     }
 
     .foto-overlay {
@@ -780,7 +814,7 @@
 <!-- ══ HERO / SOBRE ══ -->
 <section id="sobre">
   <div class="hero-foto-col">
-    <img src="C:\Users\Murilo.DESKTOP-LDFIM9U\Desktop\SITES\Elaine Wiezel Nutri\perfil.png" alt="Dra. Elaine Wiezel Bacchin" />
+    <img src="https://raw.githubusercontent.com/JarvesBR/ElaineWiezel/refs/heads/main/perfil.png" alt="Dra. Elaine Wiezel Bacchin" />
     <div class="foto-overlay"></div>
   </div>
   <div class="hero-texto-col">
@@ -831,7 +865,7 @@
       </div>
       <div class="pilar-card reveal reveal-delay-3">
         <div class="pilar-numero">03</div>
-        <div class="pilar-icone">🫚</div>
+        <div class="pilar-icone">🍏</div>
         <h3 class="pilar-titulo">Fitoterapia</h3>
         <p class="pilar-texto">Uso estratégico de plantas medicinais integrado ao plano alimentar, potencializando resultados de forma segura e baseada em evidências científicas.</p>
       </div>
@@ -872,22 +906,29 @@
           </div>
         </div>
       </div>
-      <div class="stats-grid reveal reveal-delay-2">
-        <div class="stat-card">
-          <span class="stat-numero">+35</span>
-          <span class="stat-label">Anos de experiência clínica</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-numero">DNA</span>
-          <span class="stat-label">Exames genéticos nutricionais</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-numero">📗</span>
-          <span class="stat-label">Autora de livro publicado</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-numero">🎤</span>
-          <span class="stat-label">Educadora e palestrante</span>
+      <div class="trajetoria-direita reveal reveal-delay-2">
+        <img
+          src="https://raw.githubusercontent.com/JarvesBR/ElaineWiezel/refs/heads/main/perfil2.jpg"
+          alt="Dra. Elaine Wiezel Bacchin"
+          class="traj-foto"
+        />
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-numero">+35</span>
+            <span class="stat-label">Anos de experiência clínica</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-numero">DNA</span>
+            <span class="stat-label">Exames genéticos nutricionais</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-numero">📗</span>
+            <span class="stat-label">Autora de livro publicado</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-numero">🎤</span>
+            <span class="stat-label">Educadora e palestrante</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1017,6 +1058,7 @@
 
 <!-- ══ FOOTER ══ -->
 <footer>
+  <img src="https://raw.githubusercontent.com/JarvesBR/ElaineWiezel/main/logosemfundo.png" alt="Logo Dra. Elaine Wiezel" style="height:60px; opacity:0.85; margin-bottom:12px; display:block; margin-left:auto; margin-right:auto; filter: brightness(0) invert(1);">
   <p>© 2025 <strong>Dra. Elaine Wiezel Bacchin</strong> — Nutricionista | CRN · Santa Bárbara d'Oeste, SP</p>
 </footer>
 
